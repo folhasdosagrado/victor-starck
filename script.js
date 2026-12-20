@@ -102,7 +102,7 @@ document.querySelectorAll(".btn-contato-topo").forEach(botao => {
 /* =========================================
    WHATSAPP (troque só aqui: DDI + DDD + número, apenas dígitos)
    ========================================= */
-const WHATSAPP_NUMERO = "5500000000000";
+const WHATSAPP_NUMERO = "5543991500980"; // Victor: botões "Fale Conosco" e Orientações
 const WHATSAPP_MENSAGEM = "Olá, vim pelo site Folhas do Sagrado.";
 
 document.querySelectorAll("[data-whats]").forEach(a => {
@@ -115,6 +115,7 @@ document.querySelectorAll("[data-whats]").forEach(a => {
    Instagram, e-mail e mapa ficam escondidos até você colocar o link.
    ========================================= */
 const TEMPLO = {
+  telefone: "551831710667",  // Nganga: DDI + DDD + número, só dígitos (usado no WhatsApp e no botão Ligar)
   endereco: "",   // ex.: "Rua Exemplo, 123 — Bairro, Cidade/UF"
   horarios: "",   // ex.: "Giras às sextas, 20h. Atendimento com hora marcada."
   instagram: "",  // ex.: "https://instagram.com/seuperfil"
@@ -122,7 +123,29 @@ const TEMPLO = {
   mapa: ""        // link de compartilhamento do Google Maps
 };
 
+const WHATSAPP_MENSAGEM_TEMPLO = "Olá, vim pelo site Folhas do Sagrado e gostaria de falar com a casa.";
+
+function formatarTelefone(digitos) {
+  const n = digitos.startsWith("55") ? digitos.slice(2) : digitos;
+  const m = n.match(/^(\d{2})(\d{4,5})(\d{4})$/);
+  return m ? `(${m[1]}) ${m[2]}-${m[3]}` : `+${digitos}`;
+}
+
 (function configurarTemplo() {
+  const tel = (TEMPLO.telefone || "").replace(/\D/g, "");
+  const botaoWhats = document.querySelector("[data-templo-whats]");
+  const botaoLigar = document.querySelector("[data-templo-tel]");
+  if (botaoWhats && botaoLigar) {
+    if (tel) {
+      botaoWhats.href = `https://wa.me/${tel}?text=${encodeURIComponent(WHATSAPP_MENSAGEM_TEMPLO)}`;
+      botaoLigar.href = `tel:+${tel}`;
+      botaoLigar.textContent = `Ligar ${formatarTelefone(tel)}`;
+      botaoLigar.hidden = false;
+    } else {
+      botaoWhats.hidden = true;
+    }
+  }
+
   document.querySelectorAll("[data-templo]").forEach(el => {
     const valor = (TEMPLO[el.dataset.templo] || "").trim();
     el.textContent = valor || "A confirmar";
@@ -176,10 +199,6 @@ function linksDoLivro(link) {
     botaoLer.hidden = true;
   }
 })();
-
-if (WHATSAPP_NUMERO === "5500000000000") {
-  console.warn("WhatsApp: troque WHATSAPP_NUMERO no script.js pelo número real.");
-}
 
 /* =========================================
    LISTAGEM E FILTRO DOS POSTS

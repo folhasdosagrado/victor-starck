@@ -12,6 +12,7 @@ Publicado via GitHub Pages: https://folhasdosagrado.github.io/victor-starck/
 
 ## Como editar
 
+- **WhatsApp:** `WHATSAPP_NUMERO` (Victor) vale para "Fale Conosco" e Orientações. O contato do templo (Nganga) é `TEMPLO.telefone`, no mesmo arquivo.
 - **Dados do templo:** preencha o bloco `TEMPLO` no `script.js` (endereço, horários, Instagram, e-mail e link do mapa). Campos vazios mostram "A confirmar" (endereço e horários) ou ficam escondidos (links).
 - **Logo do templo:** substitua `logo-templo.webp` mantendo o nome do arquivo (imagem quadrada, por exemplo 640×640).
 - **Link do PDF do livro:** altere `LIVRO_LINK_PDF` no `script.js` e cole o link de compartilhamento do Google Drive ("Qualquer pessoa com o link"). O site gera sozinho os botões "Baixar em PDF" e "Ler online".
