@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090809">
+  <meta name="color-scheme" content="dark">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Folhas do Sagrado | Estudo, Vivência &amp; Tradição na Quimbanda">
+  <meta property="og:description" content="Diário, fundamentos e biblioteca de estudo na Quimbanda, por Victor Starck.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23090809'/%3E%3Ctext x='50' y='76' font-size='72' text-anchor='middle' fill='%23d91c24'%3E%CE%A8%3C/text%3E%3C/svg%3E">
+  <meta name="description" content="Estudo, vivência e tradição na Quimbanda. Diário, fundamentos e biblioteca de Victor Starck.">
+  <title>Folhas do Sagrado | Estudo, Vivência &amp; Tradição na Quimbanda</title>
+  <!-- Fontes fiéis ao mockup: Oswald (condensada e forte para títulos) e Inter (leitura limpa) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=7">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo</a>
+
+  <!-- CABEÇALHO / NAVEGAÇÃO -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#inicio" class="logo" data-secao="inicio" aria-label="Folhas do Sagrado - início">
+        <span class="logo-icone" aria-hidden="true">Ψ</span>
+        <div class="logo-textos">
+          <span class="logo-titulo">FOLHAS DO <span class="texto-vermelho">SAGRADO</span></span>
+          <span class="logo-sub">Estudo, Vivência &amp; Tradição na Quimbanda</span>
+        </div>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Abrir menu" aria-controls="mainNav" aria-expanded="false">&#9776;</button>
+
+      <nav class="main-nav" id="mainNav" aria-label="Navegação principal">
+        <a href="#quem-sou" class="nav-link" data-secao="quem-sou">Quem Sou</a>
+        <span class="nav-sep">•</span>
+        <a href="#templo" class="nav-link" data-secao="templo">O Templo</a>
+        <span class="nav-sep">•</span>
+        <a href="#nganga" class="nav-link" data-secao="nganga">Nganga Bafwa</a>
+        <span class="nav-sep">•</span>
+        <a href="#livros" class="nav-link" data-secao="livros">Livros</a>
+        <span class="nav-sep">•</span>
+        <a href="#orientacoes" class="nav-link" data-secao="orientacoes">Orientações</a>
+        <span class="nav-sep">•</span>
+        <button class="nav-membros" type="button" data-membros>Área de Membros</button>
+        <button class="btn btn-contato-topo btn-contato-menu" type="button">Fale Conosco</button>
+      </nav>
+
+      <button class="btn btn-contato-topo" type="button">Fale Conosco</button>
+    </div>
+  </header>
+
+  <!-- CONTEÚDO PRINCIPAL -->
+  <main id="conteudo-principal" tabindex="-1">
+
+    <!-- ABA 1: INÍCIO (LAYOUT FIEL AO MOCKUP) -->
+    <section id="inicio" class="secao ativa">
+      <!-- Banner Hero com a imagem de fundo -->
+      <div class="hero">
+        <picture>
+          <source media="(max-width: 600px)" srcset="hero-bg-mobile.webp" width="1000" height="804">
+          <img class="hero-img" src="hero-bg.webp" width="1920" height="1080" alt="" fetchpriority="high" decoding="async">
+        </picture>
+        <div class="hero-overlay"></div>
+        <div class="container hero-conteudo">
+          <span class="badge-hero">Diário de Aprendizado &amp; Estudo</span>
+          <h1>Caminho, Fundamento e Matéria na Quimbanda</h1>
+          <p class="hero-texto">
+            O diário de aprendizado de um iniciante, compartilhando anotações sobre ervas sagradas,
+            relatos práticos de terreiro e os fundamentos da nossa casa sob a condução de Nganga Bafwa.
+          </p>
+          <div class="hero-acoes">
+            <button class="btn btn-vermelho" onclick="irParaSecao('livros')">Explorar Biblioteca</button>
+            <button class="btn btn-contorno" onclick="irParaSecao('quem-sou')">Ler o Diário</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Grade de cards sobreposta levemente ao rodapé do banner, igual ao mockup -->
+      <div class="container area-cards-home">
+        <!-- Linha 1: 3 Cards -->
+        <div class="grid-tres">
+          <article class="card-dark">
+            <span class="card-etiqueta">Iniciante</span>
+            <h3>Victor Starck — Relatos de um Iniciante</h3>
+            <p>Anotações e vivências práticas no chão de terreiro, documentando o estudo com respeito, silêncio e escuta aos mais velhos.</p>
+            <button class="card-link" type="button" onclick="irParaSecao('quem-sou')">Ler Diário &rarr;</button>
+          </article>
+
+          <article class="card-dark">
+            <span class="card-etiqueta">Tradição</span>
+            <h3>Terreiro &amp; Fundamento</h3>
+            <p>A seriedade, a disciplina e o compromisso com os ritos sagrados de nossa casa. Respeito à ancestralidade e linhagem.</p>
+            <button class="card-link" type="button" onclick="irParaSecao('templo')">Conhecer a Casa &rarr;</button>
+          </article>
+
+          <article class="card-dark card-destaque-vermelho">
+            <span class="card-etiqueta etiqueta-vermelha">Condução Espiritual</span>
+            <h3>Nganga Bafwa &amp; Tata</h3>
+            <p>A condução espiritual, a firmeza e a tradição sagrada que orientam nossos passos e resguardam cada trabalho e estudo.</p>
+            <button class="card-link" type="button" onclick="irParaSecao('nganga')">A Linhagem Espiritual &rarr;</button>
+          </article>
+        </div>
+
+        <!-- Linha 2: 2 Cards (Livros e Orientações) -->
+        <div class="grid-dois">
+          <article class="card-dark card-livro-home">
+            <img class="capa-mini-img" src="grimorio.jpg" width="800" height="1200" alt="Capa do livro O Grimório Verde da Quimbanda" loading="lazy">
+            <div class="card-livro-info">
+              <span class="card-etiqueta">Livros &amp; Publicações</span>
+              <h3>Meus Livros &amp; Indicações</h3>
+              <p>O Grimório Verde da Quimbanda (Obra Autoral, Gratuita): estudo em andamento sobre as folhas e ritos sagrados, além de recomendações de leitura tradicionais.</p>
+              <button class="btn btn-vermelho-escuro btn-pequeno" type="button" onclick="irParaSecao('livros')">Acessar Biblioteca</button>
+            </div>
+          </article>
+
+          <article class="card-dark card-orientacoes-home">
+            <span class="card-etiqueta">Orientações &amp; Trabalhos</span>
+            <h3>Orientações &amp; Consultas</h3>
+            <p>Orientações sobre atendimento espiritual, ética de terreiro, consultas e o respeito aos ritos. Agende com seriedade.</p>
+            <a href="https://wa.me/5500000000000?text=Ol%C3%A1%2C%20vim%20pelo%20site%20Folhas%20do%20Sagrado." data-whats target="_blank" rel="noopener noreferrer" class="btn btn-vermelho-escuro btn-pequeno btn-whats">
+              <span aria-hidden="true">💬</span> Falar no WhatsApp
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABA 2: QUEM SOU / DIÁRIO -->
+    <section id="quem-sou" class="secao container pagina-interna">
+      <div class="topo-pagina">
+        <span class="badge-hero">Iniciante &amp; Autor</span>
+        <h1>Victor Starck — Quem Sou &amp; Diário</h1>
+        <p>Relatos honestos da caminhada, estudos e anotações práticas.</p>
+      </div>
+
+      <div class="card-dark bloco-sobre">
+        <p>
+          Sou iniciante na Quimbanda e criei este espaço para organizar minhas pesquisas,
+          compartilhar indicações sérias de livros e disponibilizar meus próprios materiais de estudo.
+          Não tenho a pretensão de ensinar o que só cabe aos mais velhos — meu foco é registrar o que
+          estudo e vivo com transparência e respeito.
+        </p>
+      </div>
+
+      <div class="filtros" id="filtrosBlog">
+        <button type="button" class="filtro-btn ativo" data-filtro="todos" aria-pressed="true">Todos</button>
+        <button type="button" class="filtro-btn" data-filtro="ervas" aria-pressed="false">Ervas</button>
+        <button type="button" class="filtro-btn" data-filtro="relatos" aria-pressed="false">Relatos</button>
+        <button type="button" class="filtro-btn" data-filtro="fundamentos" aria-pressed="false">Fundamentos</button>
+      </div>
+
+      <div class="grid-tres" id="listaPosts"></div>
+    </section>
+
+    <!-- ABA 3: O TEMPLO -->
+    <section id="templo" class="secao container pagina-interna">
+      <div class="topo-pagina">
+        <span class="badge-hero">Tradição</span>
+        <h1>O Templo &amp; Fundamento</h1>
+        <p>Nossa casa, nossa disciplina e o compromisso com os ritos de matriz africana.</p>
+      </div>
+
+      <article class="card-dark card-destaque-vermelho templo-identidade">
+        <img class="templo-logo" src="logo-templo.webp" width="640" height="640" alt="Selo do templo Encruzilhada das Almas: ponto riscado com tridentes, cercado pelos nomes do templo e de Exu Tiriri e Maria Padilha das Almas">
+        <div class="templo-identidade-texto">
+          <span class="card-etiqueta etiqueta-vermelha">Nossa casa</span>
+          <h2>Encruzilhada das Almas</h2>
+          <p class="templo-dominio">Domínio de Exu Tiriri e Maria Padilha das Almas</p>
+          <p>A Quimbanda é uma religião de matriz africana que exige comprometimento, firmeza e respeito profundo à hierarquia.</p>
+          <p>Todo conteúdo aberto ao público neste site respeita os limites e o sigilo do que pertence exclusivamente ao chão da casa.</p>
+        </div>
+      </article>
+
+      <div class="grid-tres">
+        <article class="card-dark">
+          <span class="card-etiqueta">Liderança</span>
+          <h3>Condução da casa</h3>
+          <p>Nganga Bafwa  orienta os fundamentos, os estudos e os atendimentos do templo.</p>
+          <button class="card-link" type="button" onclick="irParaSecao('nganga')">Conhecer a condução &rarr;</button>
+        </article>
+
+        <article class="card-dark">
+          <span class="card-etiqueta">Localização</span>
+          <h3>Onde fica</h3>
+          <p data-templo="endereco"></p>
+          <a class="card-link" data-templo-link="mapa" target="_blank" rel="noopener noreferrer" hidden>Como chegar &rarr;</a>
+        </article>
+
+        <article class="card-dark">
+          <span class="card-etiqueta">Atendimento</span>
+          <h3>Dias e horários</h3>
+          <p data-templo="horarios"></p>
+          <p>Todo atendimento começa por uma conversa prévia.</p>
+          <button class="card-link" type="button" onclick="irParaSecao('orientacoes')">Ler as orientações &rarr;</button>
+        </article>
+      </div>
+
+      <article class="card-dark card-destaque-vermelho templo-contato">
+        <div>
+          <span class="card-etiqueta etiqueta-vermelha">Contato do templo</span>
+          <h3>Fale com a casa</h3>
+          <p>Conte, em poucas linhas, o que você procura. A resposta vem assim que possível.</p>
+        </div>
+        <div class="livro-acoes">
+          <a class="btn btn-vermelho" data-whats target="_blank" rel="noopener noreferrer" href="https://wa.me/5500000000000">WhatsApp</a>
+          <a class="btn btn-contorno" data-templo-link="instagram" target="_blank" rel="noopener noreferrer" hidden>Instagram</a>
+          <a class="btn btn-contorno" data-templo-link="email" hidden>E-mail</a>
+        </div>
+      </article>
+    </section>
+
+    <!-- ABA 4: NGANGA BAFWA & TATA -->
+    <section id="nganga" class="secao container pagina-interna">
+      <div class="topo-pagina">
+        <span class="badge-hero">Condução Espiritual</span>
+        <h1>Nganga Bafwa &amp; Nosso Tata</h1>
+        <p>Respeito à hierarquia e a firmeza que sustentam nossos estudos e trabalhos.</p>
+      </div>
+
+      <div class="grid-dois">
+        <article class="card-dark card-destaque-vermelho">
+          <span class="card-etiqueta etiqueta-vermelha">Título &amp; Direção</span>
+          <h3>Nganga Bafwa</h3>
+          <p>Nosso Nganga Bafwa carrega o título e a responsabilidade dentro da nossa Quimbanda, conduzindo os fundamentos e zelando pela firmeza espiritual da casa.</p>
+        </article>
+
+        <article class="card-dark">
+          <span class="card-etiqueta">Liderança</span>
+          <h3>Nosso Tata</h3>
+          <p>Responsável por orientar os iniciantes, preservar a tradição da linhagem e garantir que cada rito e atendimento ocorra com seriedade e fundamento.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ABA 5: LIVROS -->
+    <section id="livros" class="secao container pagina-interna">
+      <div class="topo-pagina">
+        <span class="badge-hero">Biblioteca</span>
+        <h1>Meus Livros &amp; Indicações</h1>
+        <p>Obras autorais gratuitas e livros de referência para estudo sério.</p>
+      </div>
+
+      <article class="card-dark card-destaque-vermelho livro-destaque" aria-labelledby="livroTitulo">
+        <img class="livro-capa" src="grimorio.jpg" width="800" height="1200" alt="Capa do livro O Grimório Verde da Quimbanda, de Victor Starck">
+        <div class="livro-info">
+          <span class="card-etiqueta etiqueta-vermelha">Obra autoral • Gratuita</span>
+          <h3 id="livroTitulo">O Grimório Verde da Quimbanda</h3>
+          <p class="livro-autor">Victor Starck</p>
+          <p>Estudo em andamento sobre o uso das ervas na Quimbanda: o contexto histórico e filosófico e as variações entre os terreiros.</p>
+          <p>Escrito por um iniciante, com respeito à hierarquia e aos limites do que pertence ao chão da casa. Leitura livre e sem custo.</p>
+          <div class="livro-acoes">
+            <a class="btn btn-vermelho" data-livro-download target="_blank" rel="noopener noreferrer">Baixar em PDF</a>
+            <a class="btn btn-contorno" data-livro-leitura target="_blank" rel="noopener noreferrer">Ler online</a>
+          </div>
+        </div>
+      </article>
+
+      <h2 class="subtitulo-secao">Indicações de leitura</h2>
+      <div class="grid-tres">
+        <article class="card-dark">
+          <span class="card-etiqueta">Indicação</span>
+          <h3>Rituais Com Ervas</h3>
+          <p>Referência prática para entender aplicações, banhos e cuidados no manuseio de folhas e raízes.</p>
+        </article>
+
+        <article class="card-dark">
+          <span class="card-etiqueta">Indicação</span>
+          <h3>O Poder das Ervas na Umbanda</h3>
+          <p>Boa base comparativa para compreender usos tradicionais no Brasil e o que muda entre vertentes.</p>
+        </article>
+
+        <article class="card-dark">
+          <span class="card-etiqueta">Indicação</span>
+          <h3>Enciclopédia das Ervas Mágicas</h3>
+          <p>Scott Cunningham — Material de consulta rápida para catalogação e pesquisa histórica de plantas.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ABA 6: ORIENTAÇÕES & TRABALHOS -->
+    <section id="orientacoes" class="secao container pagina-interna">
+      <div class="topo-pagina">
+        <span class="badge-hero">Atendimento</span>
+        <h1>Orientações, Consultas &amp; Trabalhos</h1>
+        <p>Como funciona o contato e as regras de atendimento da nossa casa.</p>
+      </div>
+
+      <div class="grid-dois">
+        <article class="card-dark">
+          <span class="card-etiqueta">Ética &amp; Regras</span>
+          <h3>Antes de entrar em contato</h3>
+          <ul class="lista-regras">
+            <li>Todo pedido de trabalho passa por conversa prévia e avaliação espiritual.</li>
+            <li>Não fazemos promessas milagrosas fora da ética e do fundamento da casa.</li>
+            <li>Dúvidas sobre textos, livros e estudos são sempre bem-vindas.</li>
+          </ul>
+        </article>
+
+        <article class="card-dark card-destaque-vermelho">
+          <span class="card-etiqueta etiqueta-vermelha">Contato Direto</span>
+          <h3>Fale Conosco</h3>
+          <p>Prefere conversar direto? Chame no WhatsApp e conte, em poucas linhas, o que você procura.</p>
+          <a href="https://wa.me/5500000000000?text=Ol%C3%A1%2C%20vim%20pelo%20site%20Folhas%20do%20Sagrado." data-whats target="_blank" rel="noopener noreferrer" class="btn btn-vermelho btn-pequeno">Chamar no WhatsApp</a>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MODAL DE LEITURA DO DIÁRIO -->
+  <div class="modal-overlay" id="modalPost" role="dialog" aria-modal="true" aria-labelledby="modalTitulo" aria-hidden="true">
+    <div class="modal-conteudo" tabindex="-1">
+      <button class="modal-fechar" id="fecharModal" type="button" aria-label="Fechar leitura">&times;</button>
+      <span class="card-etiqueta" id="modalCategoria"></span>
+      <h2 id="modalTitulo"></h2>
+      <p class="modal-data" id="modalData"></p>
+      <div class="modal-texto" id="modalCorpo"></div>
+    </div>
+  </div>
+
+  <!-- JANELA "ÁREA DE MEMBROS" (EM BREVE) -->
+  <div class="modal-overlay" id="modalMembros" role="dialog" aria-modal="true" aria-labelledby="membrosTitulo" aria-hidden="true">
+    <div class="modal-conteudo modal-pequeno" tabindex="-1">
+      <button class="modal-fechar" type="button" aria-label="Fechar">&times;</button>
+      <span class="card-etiqueta etiqueta-vermelha">Em breve</span>
+      <h2 id="membrosTitulo">Área de Membros</h2>
+      <div class="modal-texto">
+        <p>Estamos preparando este espaço para quem acompanha o estudo de perto. Em breve você poderá entrar por aqui.</p>
+        <p>Enquanto isso, o diário e a biblioteca já estão abertos para leitura.</p>
+      </div>
+      <div class="modal-acoes">
+        <button class="btn btn-vermelho btn-pequeno" type="button" data-fechar-modal>Entendi</button>
+        <button class="btn btn-contorno btn-pequeno" type="button" onclick="fecharModal(); irParaSecao('livros')">Ver biblioteca</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RODAPÉ -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; <span id="anoAtual"></span> Folhas do Sagrado — Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <script src="script.js?v=7"></script>
+</body>
+</html>

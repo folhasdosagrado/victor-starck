@@ -1,0 +1,990 @@
+/* =========================================
+   PALETA E FONTES (FIEL AO MOCKUP)
+   ========================================= */
+:root {
+  --bg-fundo: #090809;
+  --bg-card: #121011;
+  --bg-card-destaque: #23090b;
+  --borda: #2e292a;
+  --vermelho-vivo: #d91c24;
+  --vermelho-escuro: #6e1015;
+  --vermelho-hover: #f02931;
+  --texto-principal: #f2ece6;
+  --texto-secundario: #b8aea6;
+  --fonte-titulo: 'Oswald', sans-serif;
+  --fonte-texto: 'Inter', sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg-fundo);
+  color: var(--texto-principal);
+  font-family: var(--fonte-texto);
+  line-height: 1.55;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.container {
+  width: 92%;
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.skip-link {
+  position: fixed;
+  left: 1rem;
+  top: -4rem;
+  z-index: 300;
+  background: #fff;
+  color: #111;
+  padding: 0.6rem 1rem;
+  border-radius: 3px;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* =========================================
+   CABEÇALHO
+   ========================================= */
+.site-header {
+  background-color: #0b090a;
+  border-bottom: 1px solid #261416;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.9rem 0;
+  gap: 1rem;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  text-decoration: none;
+  color: var(--texto-principal);
+}
+
+.logo-icone {
+  color: var(--vermelho-vivo);
+  font-size: 1.8rem;
+  line-height: 1;
+}
+
+.logo-textos {
+  display: flex;
+  flex-direction: column;
+}
+
+.logo-titulo {
+  font-family: var(--fonte-titulo);
+  font-size: 1.35rem;
+  letter-spacing: 0.5px;
+  line-height: 1.1;
+}
+
+.texto-vermelho {
+  color: var(--vermelho-vivo);
+}
+
+.logo-sub {
+  font-size: 0.62rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--texto-secundario);
+}
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.nav-link {
+  font-family: var(--fonte-titulo);
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--texto-principal);
+  font-size: 0.92rem;
+  letter-spacing: 0.8px;
+  transition: color 0.2s;
+}
+
+.nav-link:hover,
+.nav-link.ativo {
+  color: var(--vermelho-vivo);
+}
+
+.nav-sep {
+  color: var(--vermelho-vivo);
+  font-size: 0.75rem;
+}
+
+.btn-contato-topo {
+  background-color: transparent;
+  color: var(--texto-principal);
+  border: 1px solid var(--vermelho-vivo);
+  font-family: var(--fonte-titulo);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  padding: 0.45rem 1rem;
+  font-size: 0.88rem;
+  cursor: pointer;
+  border-radius: 3px;
+  transition: background-color 0.2s;
+}
+
+.btn-contato-topo:hover {
+  background-color: var(--vermelho-vivo);
+}
+
+.main-nav .btn-contato-menu {
+  display: none;
+}
+
+.menu-toggle {
+  display: none;
+  background: none;
+  border: 1px solid var(--borda);
+  color: var(--texto-principal);
+  font-size: 1.35rem;
+  padding: 0.2rem 0.6rem;
+  cursor: pointer;
+}
+
+/* =========================================
+   SEÇÕES
+   ========================================= */
+main {
+  flex: 1;
+}
+
+.secao {
+  display: none;
+  animation: aparecer 0.3s ease;
+}
+
+.secao.ativa {
+  display: block;
+}
+
+@keyframes aparecer {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.pagina-interna {
+  padding: 3rem 0 4rem;
+}
+
+.topo-pagina {
+  margin-bottom: 2rem;
+  border-bottom: 1px solid var(--borda);
+  padding-bottom: 1rem;
+}
+
+.topo-pagina h1 {
+  font-family: var(--fonte-titulo);
+  font-size: 2.3rem;
+  text-transform: uppercase;
+  margin-top: 0.5rem;
+}
+
+.topo-pagina p {
+  color: var(--texto-secundario);
+}
+
+/* =========================================
+   HERO (COM A IMAGEM DE FUNDO PANORÂMICA)
+   ========================================= */
+.hero {
+  position: relative;
+  width: 100%;
+  min-height: clamp(480px, 76vh, 640px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 4.5rem 0 7rem;
+  border-bottom: 1px solid #2b1315;
+  overflow: hidden;
+  background-color: #090809;
+}
+
+.hero-img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 18%;
+  pointer-events: none;
+}
+
+/* Escurece o centro para o texto ficar 100% legível sem esconder as figuras nas laterais */
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(10, 8, 9, 0.88) 0%, rgba(10, 8, 9, 0.45) 55%, rgba(10, 8, 9, 0.25) 100%);
+}
+
+.hero-conteudo {
+  position: relative;
+  z-index: 2;
+  max-width: 680px;
+}
+
+.badge-hero {
+  display: inline-block;
+  font-family: var(--fonte-titulo);
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  letter-spacing: 1.5px;
+  color: #f0d7d7;
+  background-color: rgba(110, 16, 21, 0.65);
+  border: 1px solid rgba(217, 28, 36, 0.45);
+  padding: 0.22rem 0.8rem;
+  margin-bottom: 0.9rem;
+}
+
+.hero h1 {
+  font-family: var(--fonte-titulo);
+  font-size: 3.1rem;
+  text-transform: uppercase;
+  line-height: 1.08;
+  margin-bottom: 1rem;
+  text-shadow: 0 3px 16px rgba(0, 0, 0, 0.9);
+}
+
+.hero-texto {
+  font-size: 0.98rem;
+  color: #e4ddd6;
+  margin-bottom: 1.8rem;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95);
+}
+
+.hero-acoes {
+  display: flex;
+  justify-content: center;
+  gap: 0.9rem;
+  flex-wrap: wrap;
+}
+
+/* =========================================
+   BOTÕES
+   ========================================= */
+.btn {
+  display: inline-block;
+  font-family: var(--fonte-titulo);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  font-size: 0.95rem;
+  padding: 0.65rem 1.4rem;
+  border-radius: 3px;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: all 0.2s ease;
+}
+
+.btn-pequeno {
+  font-size: 0.85rem;
+  padding: 0.45rem 1.1rem;
+  margin-top: 0.9rem;
+}
+
+.btn-vermelho {
+  background-color: var(--vermelho-vivo);
+  color: #fff;
+}
+
+.btn-vermelho:hover {
+  background-color: var(--vermelho-hover);
+}
+
+.btn-vermelho-escuro {
+  background-color: var(--vermelho-escuro);
+  border-color: var(--vermelho-vivo);
+  color: #fff;
+}
+
+.btn-vermelho-escuro:hover {
+  background-color: var(--vermelho-vivo);
+}
+
+.btn-contorno {
+  background-color: rgba(15, 10, 11, 0.7);
+  border-color: #7c383b;
+  color: var(--texto-principal);
+}
+
+.btn-contorno:hover {
+  border-color: var(--vermelho-vivo);
+  background-color: rgba(110, 16, 21, 0.5);
+}
+
+/* =========================================
+   CARDS E GRADES (SOBREPOSTOS AO HERO)
+   ========================================= */
+.area-cards-home {
+  position: relative;
+  z-index: 5;
+  margin-top: -4.2rem;
+  padding-bottom: 4rem;
+}
+
+.grid-tres {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.2rem;
+  margin-bottom: 1.2rem;
+}
+
+.grid-dois {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 1.2rem;
+}
+
+.card-dark {
+  background: linear-gradient(160deg, #171516 0%, #0e0d0e 100%);
+  border: 1px solid var(--borda);
+  border-radius: 4px;
+  padding: 1.5rem;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+.card-dark:hover {
+  border-color: #5c2a2d;
+  transform: translateY(-2px);
+}
+
+.card-destaque-vermelho {
+  background: linear-gradient(155deg, #3c0a0d 0%, #160708 100%);
+  border: 1px solid var(--vermelho-vivo);
+  box-shadow: 0 0 22px rgba(217, 28, 36, 0.22);
+}
+
+.card-etiqueta {
+  display: inline-block;
+  font-family: var(--fonte-titulo);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  background-color: #242122;
+  color: #d7cec6;
+  padding: 0.15rem 0.55rem;
+  margin-bottom: 0.65rem;
+}
+
+.etiqueta-vermelha {
+  background-color: rgba(217, 28, 36, 0.25);
+  color: #ff8e93;
+  border: 1px solid rgba(217, 28, 36, 0.45);
+}
+
+.card-dark h3 {
+  font-family: var(--fonte-titulo);
+  font-size: 1.4rem;
+  text-transform: uppercase;
+  line-height: 1.2;
+  margin-bottom: 0.6rem;
+}
+
+.card-dark p {
+  font-size: 0.9rem;
+  color: var(--texto-secundario);
+}
+
+.card-link {
+  background: none;
+  border: none;
+  border-bottom: 1px solid var(--vermelho-vivo);
+  color: var(--texto-principal);
+  font-family: var(--fonte-titulo);
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  letter-spacing: 0.8px;
+  padding: 0.2rem 0;
+  margin-top: 1rem;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.card-link:hover {
+  color: var(--vermelho-vivo);
+}
+
+/* Card do Livro na Home */
+.card-livro-home {
+  display: flex;
+  gap: 1.25rem;
+  align-items: center;
+}
+
+/* =========================================
+   BLOG, FILTROS E MODAL
+   ========================================= */
+.bloco-sobre {
+  margin-bottom: 1.8rem;
+}
+
+.filtros {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.4rem;
+}
+
+.filtro-btn {
+  background-color: var(--bg-card);
+  color: var(--texto-secundario);
+  border: 1px solid var(--borda);
+  font-family: var(--fonte-titulo);
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  padding: 0.35rem 1rem;
+  cursor: pointer;
+}
+
+.filtro-btn.ativo,
+.filtro-btn:hover {
+  background-color: var(--vermelho-vivo);
+  border-color: var(--vermelho-vivo);
+  color: #fff;
+}
+
+.card-dark .post-data {
+  font-size: 0.76rem;
+  color: #8b8179;
+  margin-bottom: 0.5rem;
+}
+
+.lista-regras {
+  margin-left: 1.2rem;
+  color: var(--texto-secundario);
+  font-size: 0.92rem;
+}
+
+.lista-regras li {
+  margin-bottom: 0.5rem;
+}
+
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.85);
+  z-index: 200;
+  justify-content: center;
+  align-items: center;
+  padding: 1rem;
+}
+
+.modal-overlay.aberto {
+  display: flex;
+}
+
+.modal-conteudo {
+  background-color: #121011;
+  border: 1px solid var(--vermelho-vivo);
+  max-width: 680px;
+  width: 100%;
+  max-height: 85vh;
+  overflow-y: auto;
+  padding: 2rem;
+  position: relative;
+}
+
+.modal-fechar {
+  position: absolute;
+  top: 0.8rem;
+  right: 1rem;
+  background: none;
+  border: none;
+  color: var(--texto-secundario);
+  font-size: 1.8rem;
+  cursor: pointer;
+}
+
+.modal-conteudo h2 {
+  font-family: var(--fonte-titulo);
+  text-transform: uppercase;
+  margin: 0.4rem 0;
+}
+
+.modal-data {
+  font-size: 0.8rem;
+  color: #8b8179;
+  margin-bottom: 1.2rem;
+}
+
+.modal-texto p {
+  margin-bottom: 0.9rem;
+  color: var(--texto-principal);
+}
+
+/* =========================================
+   RODAPÉ
+   ========================================= */
+.site-footer {
+  border-top: 1px solid #261416;
+  padding: 1.3rem 0;
+  text-align: center;
+  font-size: 0.82rem;
+  color: var(--texto-secundario);
+}
+
+/* =========================================
+   RESPONSIVIDADE
+   ========================================= */
+@media (max-width: 1240px) {
+  .main-nav,
+  .header-inner > .btn-contato-topo {
+    display: none;
+  }
+
+  .main-nav .btn-contato-menu {
+    display: inline-block;
+    align-self: flex-start;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .main-nav.aberto {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background-color: #0e0c0d;
+    border-bottom: 1px solid var(--vermelho-vivo);
+    padding: 1rem 5%;
+    gap: 0.8rem;
+  }
+
+  .nav-sep {
+    display: none;
+  }
+
+  .nav-membros {
+    align-self: flex-start;
+  }
+}
+
+@media (max-width: 900px) {
+  .hero h1 {
+    font-size: 2.2rem;
+  }
+
+  .card-livro-home {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 600px) {
+  .container {
+    width: 90%;
+  }
+
+  .header-inner {
+    padding: 0.75rem 0;
+  }
+
+  .logo-titulo {
+    font-size: 1.05rem;
+  }
+
+  .logo-sub {
+    font-size: 0.52rem;
+  }
+
+  .hero {
+    min-height: 520px;
+    padding: 3rem 0 5.5rem;
+  }
+
+  /* No celular o hero mostra as duas figuras numa faixa no topo, com fade para o fundo */
+  .hero-img {
+    height: auto;
+    bottom: auto;
+    object-position: top;
+  }
+
+  .hero-overlay {
+    background: linear-gradient(to bottom, rgba(9, 8, 9, 0.2) 0%, rgba(9, 8, 9, 0.7) 40%, #090809 72%);
+  }
+
+  .hero h1 {
+    font-size: 1.85rem;
+  }
+
+  .hero-texto {
+    font-size: 0.9rem;
+  }
+
+  .hero-acoes {
+    flex-direction: column;
+  }
+
+  .hero-acoes .btn {
+    width: 100%;
+  }
+
+  .grid-tres,
+  .grid-dois {
+    grid-template-columns: 1fr;
+  }
+
+  .topo-pagina h1 {
+    font-size: 1.75rem;
+  }
+
+  .modal-conteudo {
+    padding: 1.5rem 1.2rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .logo-icone {
+    font-size: 1.45rem;
+  }
+
+  .logo-titulo {
+    font-size: 0.95rem;
+  }
+
+  .logo-sub {
+    font-size: 0.45rem;
+    letter-spacing: 0.7px;
+  }
+
+  .menu-toggle {
+    padding: 0.15rem 0.45rem;
+  }
+
+  .hero h1 {
+    font-size: 1.65rem;
+  }
+}
+
+/* =========================================
+   ACESSIBILIDADE E POLIMENTO
+   ========================================= */
+html {
+  scroll-padding-top: 5rem;
+}
+
+:focus-visible {
+  outline: 2px solid var(--vermelho-hover);
+  outline-offset: 3px;
+}
+
+main:focus {
+  outline: none;
+}
+
+body.modal-aberto {
+  overflow: hidden;
+}
+
+.vazio {
+  grid-column: 1 / -1;
+  color: var(--texto-secundario);
+  padding: 1rem 0;
+}
+
+@media (hover: none) {
+  .card-dark:hover {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* =========================================
+   ÁREA DE MEMBROS
+   ========================================= */
+.nav-membros {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  font-family: var(--fonte-titulo);
+  text-transform: uppercase;
+  font-size: 0.92rem;
+  letter-spacing: 0.8px;
+  color: var(--texto-principal);
+  transition: color 0.2s;
+}
+
+.nav-membros:hover {
+  color: var(--vermelho-vivo);
+}
+
+.modal-pequeno {
+  max-width: 460px;
+}
+
+.modal-acoes {
+  display: flex;
+  gap: 0.7rem;
+  flex-wrap: wrap;
+  margin-top: 0.4rem;
+}
+
+.modal-acoes .btn-pequeno {
+  margin-top: 0.4rem;
+}
+
+/* Textos do cabeçalho nunca quebram em duas linhas */
+.nav-link,
+.nav-membros,
+.btn-contato-topo,
+.logo-titulo {
+  white-space: nowrap;
+}
+
+/* Botão "Fale Conosco": a classe .btn (definida mais abaixo) apagava a borda vermelha */
+.btn.btn-contato-topo {
+  border-color: var(--vermelho-vivo);
+  padding: 0.45rem 1rem;
+  font-size: 0.88rem;
+}
+
+.btn.btn-contato-topo:hover {
+  background-color: var(--vermelho-vivo);
+}
+
+/* Banner no celular: figuras visíveis no topo e fade sem emenda */
+@media (max-width: 600px) {
+  .hero {
+    min-height: 0;
+    padding-top: 10.5rem;
+  }
+
+  .hero-overlay {
+    background: linear-gradient(to bottom, rgba(9, 8, 9, 0.1) 0%, rgba(9, 8, 9, 0.45) 24%, #090809 44%);
+  }
+}
+
+/* Menu do celular: tudo alinhado à esquerda e com área de toque confortável */
+@media (max-width: 1240px) {
+  .main-nav.aberto {
+    align-items: flex-start;
+    gap: 0.4rem;
+  }
+
+  .main-nav.aberto .nav-link,
+  .main-nav.aberto .nav-membros {
+    padding: 0.4rem 0;
+  }
+
+  .main-nav.aberto .btn-contato-menu {
+    margin-top: 0.4rem;
+  }
+}
+
+/* =========================================
+   LIVRO EM DESTAQUE (BIBLIOTECA) E CAPA NA HOME
+   ========================================= */
+[hidden] {
+  display: none !important;
+}
+
+.capa-mini-img {
+  width: 104px;
+  min-width: 104px;
+  height: 156px;
+  object-fit: cover;
+  border: 1px solid rgba(212, 175, 55, 0.4);
+  border-radius: 3px;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.7);
+}
+
+.livro-destaque {
+  display: grid;
+  grid-template-columns: minmax(180px, 260px) 1fr;
+  gap: 2rem;
+  align-items: center;
+  padding: 1.8rem;
+  margin-bottom: 1.2rem;
+}
+
+.livro-capa {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  border: 1px solid rgba(212, 175, 55, 0.4);
+  border-radius: 3px;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.7);
+}
+
+.livro-destaque .livro-info h3 {
+  font-size: 2rem;
+  margin-bottom: 0.2rem;
+}
+
+.livro-destaque .livro-autor {
+  color: var(--texto-principal);
+  font-size: 0.95rem;
+  margin-bottom: 0.9rem;
+}
+
+.livro-destaque .livro-info p {
+  max-width: 62ch;
+  margin-bottom: 0.7rem;
+}
+
+.livro-acoes {
+  display: flex;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+  margin-top: 1.1rem;
+}
+
+.btn.btn-desativado,
+.btn.btn-desativado:hover {
+  background-color: #3a2a2b;
+  border-color: #5c2a2d;
+  color: #cfc4bc;
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.subtitulo-secao {
+  font-family: var(--fonte-titulo);
+  font-size: 1.3rem;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  margin: 2.2rem 0 1rem;
+}
+
+@media (max-width: 700px) {
+  .livro-destaque {
+    grid-template-columns: 1fr;
+    gap: 1.3rem;
+    padding: 1.4rem;
+  }
+
+  .livro-capa {
+    max-width: 230px;
+    margin: 0 auto;
+  }
+
+  .livro-acoes .btn {
+    flex: 1 1 100%;
+    text-align: center;
+  }
+}
+
+/* =========================================
+   PÁGINA DO TEMPLO
+   ========================================= */
+.templo-identidade {
+  display: grid;
+  grid-template-columns: minmax(180px, 250px) 1fr;
+  gap: 2rem;
+  align-items: center;
+  padding: 1.8rem;
+  margin-bottom: 1.2rem;
+}
+
+.templo-logo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  border: 2px solid var(--vermelho-vivo);
+  box-shadow: 0 0 28px rgba(217, 28, 36, 0.35), 0 14px 32px rgba(0, 0, 0, 0.7);
+}
+
+.templo-identidade h2 {
+  font-family: var(--fonte-titulo);
+  font-size: 2.2rem;
+  text-transform: uppercase;
+  line-height: 1.1;
+  margin-bottom: 0.3rem;
+}
+
+.card-dark .templo-dominio {
+  color: var(--texto-principal);
+  font-size: 1rem;
+  margin-bottom: 0.9rem;
+}
+
+.templo-identidade-texto p {
+  max-width: 62ch;
+  margin-bottom: 0.7rem;
+}
+
+.card-dark .templo-pendente {
+  color: #8b8179;
+  font-style: italic;
+}
+
+.templo-contato {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.templo-contato .livro-acoes {
+  margin-top: 0;
+}
+
+.templo-contato p {
+  max-width: 52ch;
+}
+
+@media (max-width: 700px) {
+  .templo-identidade {
+    grid-template-columns: 1fr;
+    gap: 1.3rem;
+    padding: 1.4rem;
+  }
+
+  .templo-logo {
+    max-width: 210px;
+    margin: 0 auto;
+  }
+
+  .templo-identidade h2 {
+    font-size: 1.8rem;
+  }
+
+  .templo-contato .livro-acoes .btn {
+    flex: 1 1 100%;
+    text-align: center;
+  }
+}
